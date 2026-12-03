@@ -367,7 +367,7 @@ It can be:
 	\item \textbf{One-shot}: at 0 it stops.
 \end{itemize}
 
-Some timers have a \textit{compare} function: they raise an event when the counter reaches a chosen value, for example to make a waveform. 
+Some timers have a \textit{compare} function: they raise an event when the counter reaches a chosen value, for example to make a waveform.
 
 A \textbf{prescaler} divides the clock before the counter: fewer counts per second, so a longer period with the same number of bits, in larger steps.
 
@@ -377,7 +377,7 @@ A \textbf{prescaler} divides the clock before the counter: fewer counts per seco
 
 \subsubsection{Ticks}
 
-The system tick is a timer interrupt. 
+The system tick is a timer interrupt.
 Its rate in RTOS is \texttt{configTICK\_RATE\_HZ} (from the static OS config).
 
 A few properties:
@@ -394,7 +394,7 @@ The interrupt latency is the time from the device event to the first line of the
 This means counting:
 \begin{itemize}
 	\item \textbf{Hardware entry} time to stack and call the ISR;
-	\item \textbf{Context switch} time in/out the task. 
+	\item \textbf{Context switch} time in/out the task.
 \end{itemize}
 
 \begin{center}
@@ -415,21 +415,21 @@ How to actually do it in FreeRTOS?
 A handler (an ISR, interrupt service routine) is not a task, so FreeRTOS gives each of them a twin with the name ending in \texttt{FromISR}.
 
 \begin{table}[h]
-\centering
-\begin{tabular}{ll}
-\hline
-\textbf{From a task} & \textbf{From a handler (ISR)} \\
-\hline
-\texttt{xQueueSend(q, \&item, timeout)} &
-\texttt{xQueueSendFromISR(q, \&item, \&woken)} \\
+	\centering
+	\begin{tabular}{ll}
+		\hline
+		\textbf{From a task}                    & \textbf{From a handler (ISR)} \\
+		\hline
+		\texttt{xQueueSend(q, \&item, timeout)} &
+		\texttt{xQueueSendFromISR(q, \&item, \&woken)}                          \\
 
-\texttt{xSemaphoreGive(s)} &
-\texttt{xSemaphoreGiveFromISR(s, \&woken)} \\
+		\texttt{xSemaphoreGive(s)}              &
+		\texttt{xSemaphoreGiveFromISR(s, \&woken)}                              \\
 
-\texttt{vTaskNotifyGive(task)} &
-\texttt{vTaskNotifyGiveFromISR(task, \&woken)} \\
-\hline
-\end{tabular}
+		\texttt{vTaskNotifyGive(task)}          &
+		\texttt{vTaskNotifyGiveFromISR(task, \&woken)}                          \\
+		\hline
+	\end{tabular}
 \end{table}
 
 The difference between these and the normal functions is:

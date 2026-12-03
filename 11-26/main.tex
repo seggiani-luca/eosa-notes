@@ -359,7 +359,7 @@
 % testo
 \subsubsection{Software timers}
 The board has few hardware timers.
-A \textbf{software timer} is a kernel object: "call this function after this many ticks". 
+A \textbf{software timer} is a kernel object: "call this function after this many ticks".
 You can have as many as you have memory for, and they all use the tick.
 
 The main types are:
@@ -383,7 +383,7 @@ FreeRTOS gives use these via the \texttt{xTimerStart} and \texttt{xTimerReset} f
 \end{center}
 
 A FreeRTOS virtual timer is a \textit{command queue} connected to a \textit{timer service task}.
-Calling \texttt{xTimerStart} or \texttt{xTimerReset} only sends a command to the queue. 
+Calling \texttt{xTimerStart} or \texttt{xTimerReset} only sends a command to the queue.
 The timer task carries it out.
 
 The timer task takes \textit{callbacks} (it can take multiple ones).
@@ -395,14 +395,14 @@ Let's see one more feature of FreeRTOS: \textbf{low-power modes}.
 When there is nothing to do, a chip can stop parts of itself. Deeper modes save more energy, and take longer to wake.
 
 \begin{table}[ht]
-    \centering
-    \begin{tabular}{l|l|l|l}
-        \textbf{Mode} & \textbf{What stops} & \textbf{Wakes up on} & \textbf{Wake-up time} \\
-        \hline
-        Sleep & CPU clock & Any interrupt & A few cycles \\
-        Deep sleep & Most other clocks & Few sources: low-power timer, pin & Microseconds to milliseconds \\
-        Standby & Most of the memory & Pin, real-time clock & Like a reset \\
-    \end{tabular}
+	\centering
+	\begin{tabular}{l|l|l|l}
+		\textbf{Mode} & \textbf{What stops} & \textbf{Wakes up on}              & \textbf{Wake-up time}        \\
+		\hline
+		Sleep         & CPU clock           & Any interrupt                     & A few cycles                 \\
+		Deep sleep    & Most other clocks   & Few sources: low-power timer, pin & Microseconds to milliseconds \\
+		Standby       & Most of the memory  & Pin, real-time clock              & Like a reset                 \\
+	\end{tabular}
 \end{table}
 
 On the Cortex-M3, the instruction \texttt{wfi} ("wait for interrupt") puts the CPU to sleep.

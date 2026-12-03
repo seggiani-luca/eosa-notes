@@ -379,23 +379,23 @@ We see 4 protocols:
 \begin{enumerate}
 	\item \textbf{NPP} (\textit{Non Pre-Emptive}): the rule here is that a task that holds a resource cannot be preempted by anybody.
 
-		Thus, the max. \textbf{blocking time} is the longest critical section of any lower-priority task, on any resource. We still might block tasks that have nothing to do with the resource;
-	\item \textbf{HLP} (\textit{Highest Locker}): the rule here is that when a task locks a resource, its priority goes up at once to the ceiling of that resource. When it unlocks, the priority comes back. 
+	      Thus, the max. \textbf{blocking time} is the longest critical section of any lower-priority task, on any resource. We still might block tasks that have nothing to do with the resource;
+	\item \textbf{HLP} (\textit{Highest Locker}): the rule here is that when a task locks a resource, its priority goes up at once to the ceiling of that resource. When it unlocks, the priority comes back.
 
-		The \textbf{blocking time} is the longest critical section of a lower-priority task, on a resource whose ceiling is at least the priority of the task;
+	      The \textbf{blocking time} is the longest critical section of a lower-priority task, on a resource whose ceiling is at least the priority of the task;
 	\item \textbf{PIP} (\textit{Priority Inheritance}): the rule here is that a task that blocks a higher-priority task inherits its priority, until it unlocks. We call this \textbf{push-through} blocking.
 
-		For \textbf{blocking-time} analysis, distinguish:
-		\begin{itemize}
-			\item \textbf{Per-task} bound: a task can be blocked by each lower-priority task at most once. Sum the maximum relevant critical-section durations of those tasks;
-			\item \textbf{Per-resource} bound: a task can be blocked by each resource at most once. Sum the maximum relevant critical-section durations associated with those resources.
-		\end{itemize}
-		And choose the largest bound.
+	      For \textbf{blocking-time} analysis, distinguish:
+	      \begin{itemize}
+		      \item \textbf{Per-task} bound: a task can be blocked by each lower-priority task at most once. Sum the maximum relevant critical-section durations of those tasks;
+		      \item \textbf{Per-resource} bound: a task can be blocked by each resource at most once. Sum the maximum relevant critical-section durations associated with those resources.
+	      \end{itemize}
+	      And choose the largest bound.
 	\item \textbf{PCP} (\textit{Priority Ceiling}): the rule here is that of priority inheritance, plus one more test. A task may lock a free resource only if its priority is higher than the ceilings of all the resources held by the other tasks. If not, it blocks, and the holder inherits its priority. The test happens before the lock is taken, not after a second task is already delayed.
 
-		This prevents \textbf{chained blocking}, that is the two bounds we have to check for blocking time in PIP (we saw it above).
+	      This prevents \textbf{chained blocking}, that is the two bounds we have to check for blocking time in PIP (we saw it above).
 
-		The \textbf{blocking time} is the longest critical section of a lower-priority task, on a resource whose ceiling is at least the priority of the task: the same rule as HLP.
+	      The \textbf{blocking time} is the longest critical section of a lower-priority task, on a resource whose ceiling is at least the priority of the task: the same rule as HLP.
 \end{enumerate}
 
 \end{document}
